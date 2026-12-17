@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jewellery Sales Automation — Live AI Architecture Visualizer</title>
+  <link rel="stylesheet" href="/visualizer/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-dot"></span>
+        <h1>Jewellery Sales Automation</h1>
+        <span class="subtitle">Real-Time AI Agent Workflow Visualizer</span>
+      </div>
+      <div class="topbar-metrics">
+        <div class="metric-pill">
+          <span class="metric-label">Messages</span>
+          <span class="metric-value" id="metric-total">0</span>
+        </div>
+        <div class="metric-pill success">
+          <span class="metric-label">Completed</span>
+          <span class="metric-value" id="metric-success">0</span>
+        </div>
+        <div class="metric-pill failed">
+          <span class="metric-label">Failed</span>
+          <span class="metric-value" id="metric-failed">0</span>
+        </div>
+        <div class="conn-badge" id="conn-badge">
+          <span class="conn-dot"></span>
+          <span id="conn-text">Connecting...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left: Interactive SVG Architecture Canvas -->
+      <section class="canvas-panel">
+        <div class="canvas-toolbar">
+          <div class="legend">
+            <span class="legend-item"><i class="dot inactive"></i> Inactive</span>
+            <span class="legend-item"><i class="dot active"></i> Active</span>
+            <span class="legend-item"><i class="dot completed"></i> Completed</span>
+            <span class="legend-item"><i class="dot failed"></i> Failed</span>
+          </div>
+          <div class="canvas-controls">
+            <button id="btn-zoom-in" title="Zoom In">+</button>
+            <button id="btn-zoom-out" title="Zoom Out">−</button>
+            <button id="btn-reset-view" title="Reset View">Reset</button>
+            <button id="btn-clear-trace" title="Clear Current View">Clear</button>
+          </div>
+        </div>
+
+        <div class="svg-viewport" id="svg-viewport">
+          <svg id="arch-svg" viewBox="0 0 1120 720" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow-green" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="glow-red" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e" />
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+            </defs>
+
+            <g id="pan-zoom-group">
+              <g id="edges-layer"></g>
+              <g id="nodes-layer"></g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Right: Live Information & Execution Trace Panel -->
+      <aside class="side-panel">
+        <div class="panel-section">
+          <div class="section-header">
+            <h2>Active Enquiry</h2>
+            <select id="enquiry-select" aria-label="Select Enquiry">
+              <option value="all">All Enquiries (Live)</option>
+            </select>
+          </div>
+          <div class="status-grid">
+            <div class="status-card">
+              <span class="label">Active Agent / Node</span>
+              <span class="value" id="info-active-node">Idle</span>
+            </div>
+            <div class="status-card">
+              <span class="label">Current Step</span>
+              <span class="value" id="info-current-step">—</span>
+            </div>
+            <div class="status-card full">
+              <span class="label">Latest Operation</span>
+              <span class="value" id="info-latest-op">Waiting for Telegram message...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section trace-section">
+          <div class="section-header">
+            <h2>Execution Trace</h2>
+            <span class="badge" id="trace-count">0</span>
+          </div>
+          <div class="trace-list" id="trace-list">
+            <div class="empty-state">Send a message to your Telegram bot to watch the live execution trace.</div>
+          </div>
+        </div>
+
+        <div class="panel-section db-section">
+          <div class="section-header">
+            <h2>Database &amp; Queue Ops</h2>
+            <span class="badge" id="db-count">0</span>
+          </div>
+          <div class="db-list" id="db-list">
+            <div class="empty-state">No database operations yet.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/visualizer/app.js"></script>
+</body>
+</html>

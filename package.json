@@ -1,0 +1,36 @@
+{
+  "name": "jewellery-sales-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:phase1": "node src/utils/test-phase1.js",
+    "test:phase2": "node src/utils/test-phase2.js",
+    "dev": "node --watch src/index.js",
+    "test:phase4": "node src/utils/test-phase4.js",
+    "test:phase5": "node src/utils/test-phase5.js",
+    "test:phase6": "node src/utils/test-phase6.js",
+    "test:phase8": "node src/utils/test-phase8.js",
+    "test:phase10": "node src/utils/test-phase10.js",
+    "inspect:db":"node src/utils/inspect-enquiries.js",
+    "start": "node src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@langchain/core": "^1.5.5",
+    "@langchain/langgraph": "^1.8.1",
+    "bullmq": "^6.7.14",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "grammy": "^1.48.0",
+    "ioredis": "^6.2.0",
+    "mongoose": "^9.13.5",
+    "pdfkit": "^0.21.0",
+    "zod": "^4.6.7"
+  }
+}
